@@ -28,6 +28,8 @@
 .trade-form textarea{min-height:76px;resize:vertical}.trade-form .wide{grid-column:1/-1}
 .trade-form .trade-submit{grid-column:1/-1}
 .trade-form input[type=file]{padding:8px}.file-hint{font-size:11px;color:#737a83;margin-top:5px}
+.screenshot-upload{padding:14px;border:1px dashed #9aacc2;border-radius:12px;background:#f7faff}
+.screenshot-upload label{color:#153d70}
 .table-wrap{overflow-x:auto;border:1px solid #e1e5e9;border-radius:12px}
 .trade-table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
 .trade-table th,.trade-table td{text-align:left;padding:11px 12px;border-bottom:1px solid #edf0f2;white-space:nowrap}
@@ -90,6 +92,7 @@
     <div class="journal-section">
       <h3>Add a trade</h3>
       <form class="trade-form" id="tradeForm">
+        <div class="field wide screenshot-upload"><label for="tradeScreenshot">Upload trade screenshot to auto-fill prices</label><input id="tradeScreenshot" type="file" accept="image/*"><div class="file-hint">Select a screenshot first. We’ll read labeled Open/Entry, Close/Exit and Stop Loss values in your browser; review them before saving. The image stays local until you save the trade. Maximum 10 MB.</div><div class="file-hint" id="screenshotParseStatus" role="status" aria-live="polite"></div></div>
         <div class="field"><label for="tradePair">Forex pair</label><select id="tradePair" required></select></div>
         <div class="field"><label for="tradeDirection">Direction</label><select id="tradeDirection"><option>Long</option><option>Short</option></select></div>
         <div class="field"><label for="tradeEntry">Open / entry price</label><input id="tradeEntry" type="number" step="any"></div><div class="field"><label for="tradeClose">Close / exit price</label><input id="tradeClose" type="number" step="any"></div>
@@ -103,7 +106,6 @@
         <div class="field"><label for="tradeStrategy">Strategy</label><input id="tradeStrategy" type="text" maxlength="100"></div>
         <div class="field"><label for="tradeSession">Session</label><input id="tradeSession" type="text" maxlength="60" placeholder="e.g. London"></div>
         <div class="field wide"><label for="tradeNotes">Notes</label><textarea id="tradeNotes" maxlength="2000"></textarea></div>
-        <div class="field wide"><label for="tradeScreenshot">Trade screenshot (optional)</label><input id="tradeScreenshot" type="file" accept="image/*"><div class="file-hint">Reads labeled open, close and stop-loss prices in your browser. Review them before saving. Screenshot stays local until you save the trade; maximum 10 MB.</div><div class="file-hint" id="screenshotParseStatus" role="status" aria-live="polite"></div></div>
         <button class="trade-submit" id="saveTradeButton" type="submit">Save Trade</button>
       </form>
     </div>
